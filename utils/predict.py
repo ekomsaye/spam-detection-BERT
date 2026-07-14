@@ -1,10 +1,10 @@
 from utils.load_model import bert_model_loader
 import torch
 
-tokenizer, model, device = bert_model_loader()
-
 
 def predict_sms(message):
+
+    tokenizer, model, device = bert_model_loader()
 
     inputs = tokenizer(
         message,

@@ -1,5 +1,6 @@
 import streamlit as st
 from utils.predict import predict_sms
+from utils.load_model import bert_model_loader
 from pathlib import Path
 from PIL import Image
 
@@ -13,7 +14,11 @@ st.set_page_config(
     page_icon="🛡️",
     layout="wide"
 )
-
+# -------------------------------------------------------
+# PRELOAD MODEL
+# -------------------------------------------------------
+with st.spinner("Loading Guardian AI... Please wait a few seconds."):
+    bert_model_loader()
 # -------------------------------------------------------
 # LOAD LOGO
 # -------------------------------------------------------
